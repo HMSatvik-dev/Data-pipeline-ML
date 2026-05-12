@@ -51,13 +51,13 @@ Smaller reference file (same 17-column schema): `marketing_and_product_performan
 | **`databricks/pipelines/notebook_ml_training.py`** | Notebook sklearn flow: ``train_test_split`` (0.2, seed 42), ``StandardScaler``, Task 1 ``StratifiedKFold`` CV, same model zoos + Task 3 regressors. |
 | `databricks/pipelines/schema.py` | Columns, allow-lists, `ID_COLUMNS`, `EPS_NOTEBOOK`. |
 | `databricks/sql/ddl_bronze_silver.sql` | DDL templates for Bronze, Quarantine, **Silver (clean)**, **Gold (ML features)**. |
-| **`databricks/notebooks/Medallion_Marketing_Pipeline.ipynb`** | **Jupyter / Databricks** — same flow as `Medallion_Marketing_Pipeline.py` (L1 → Bronze → Silver → Gold). |
+| **`databricks/notebooks/Medallion_Marketing_Pipeline.ipynb`** | **Jupyter / Databricks** — same flow as `medallion_marketing_pipeline_driver.py` (L1 → Bronze → Silver → Gold). |
 | **`databricks/notebooks/01_Bronze_Ingest.ipynb`** | Staged: gateway + Bronze only. |
 | **`databricks/notebooks/02_Silver_Transform.ipynb`** | Staged: read Bronze Delta → Silver. |
 | **`databricks/notebooks/03_Gold_Feature_Engineering.ipynb`** | Staged: read Silver → Gold. |
 | **`databricks/notebooks/04_ML_Modeling_and_Evidence.ipynb`** | **ML** — same orchestration as `train_marketing_models.py` (Tasks 1–4 + optional learning curve / evaluation bundle). |
 | `databricks/notebooks/generate_notebooks.py` | Regenerates the `.ipynb` files from templates (optional). |
-| `databricks/notebooks/Medallion_Marketing_Pipeline.py` | Same as `.ipynb` end-to-end driver (Databricks “%run” / source export). |
+| `databricks/notebooks/medallion_marketing_pipeline_driver.py` | Same as `.ipynb` end-to-end driver (`%run` / notebook source). **Not** named `Medallion_Marketing_Pipeline.py` — Databricks Repos forbid that basename next to the `.ipynb`. |
 | **`train_marketing_models.py`** (repo root) | Pandas + sklearn: notebook-aligned **train/test**, baselines, 4 tasks, optional learning curve + JSON report. |
 | `databricks/pipelines/notebook_df_ml_preparation.py` | Builds **``df_ml``** from raw 17-col CSV (same FE + targets + encoders as notebook). |
 

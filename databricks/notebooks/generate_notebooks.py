@@ -45,11 +45,11 @@ def write_nb(path: Path, cells: list[dict]) -> None:
 def main() -> None:
     root = Path(__file__).resolve().parent
 
-    # --- Full medallion (same as Medallion_Marketing_Pipeline.py) ---
+    # --- Full medallion (same as medallion_marketing_pipeline_driver.py) ---
     medallion_cells = [
         M(
             "# Medallion pipeline — Marketing\n\n"
-            "**Layer 1 → Bronze → Silver → Gold** (same logic as `Medallion_Marketing_Pipeline.py`).\n\n"
+            "**Layer 1 → Bronze → Silver → Gold** (same logic as `medallion_marketing_pipeline_driver.py`).\n\n"
             "- **Input:** CSV path (17-column marketing schema).\n"
             "- **Implementation:** `pipelines/` modules (unchanged).\n"
             "- **Databricks:** uses `dbutils.widgets` when available; **local Jupyter** falls back to `os.environ`.\n"
@@ -118,7 +118,7 @@ def main() -> None:
                 "    fu50 = float(os.environ['FIXED_UNITS_MEDIAN']) if os.environ.get('FIXED_UNITS_MEDIAN') else None",
             ]
         ),
-        M("## Run pipeline (Bronze → Silver → Gold)\n\nSame calls as `Medallion_Marketing_Pipeline.py`."),
+        M("## Run pipeline (Bronze → Silver → Gold)\n\nSame calls as `medallion_marketing_pipeline_driver.py`."),
         C(
             [
                 "from pipelines.layer1_quality_gateway import (",
@@ -175,7 +175,7 @@ def main() -> None:
         M(
             "# 01 — Layer 1 + Bronze\n\n"
             "Quality gateway → quarantine Delta → **Bronze** append.\n"
-            "Same logic as the first half of `Medallion_Marketing_Pipeline.py` (stops before Silver).\n"
+            "Same logic as the first half of `medallion_marketing_pipeline_driver.py` (stops before Silver).\n"
         ),
         C(
             [

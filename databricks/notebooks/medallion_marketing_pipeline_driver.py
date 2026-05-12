@@ -2,9 +2,9 @@
 # MAGIC %md
 # MAGIC # Medallion pipeline — Marketing (Layer 1 → Bronze → Silver → **Gold**)
 # MAGIC
-# MAGIC **Jupyter / Databricks UI:** prefer the equivalent notebook **`Medallion_Marketing_Pipeline.ipynb`** in this folder (same logic). This `.py` file remains for Repos sync and `%run` workflows.
+# MAGIC **Jupyter / Databricks UI:** use **`Medallion_Marketing_Pipeline.ipynb`** in this folder (same logic). This file is named **`medallion_marketing_pipeline_driver.py`** (not `Medallion_Marketing_Pipeline.py`) so **Databricks Repos** can clone the repo: Repos disallow a notebook and another file whose names differ only by extension in the same folder.
 # MAGIC
-# MAGIC **Inputs:** Canonical **`synthetic_marketing_data_500k.csv`** (17 columns, repo root) — same schema as `marketing_and_product_performance.csv`. Override widget or **`MARKETING_INCOMING_CSV`**.  
+# MAGIC **Inputs:** CSV path (17-column marketing schema). Override widget or **`MARKETING_INCOMING_CSV`**.  
 # MAGIC **Silver:** cleaned, typed data + **ROI_Tier** / **Success** (see analysis notebook).  
 # MAGIC **Gold:** notebook **`df_ml`** features + encodings; **`gold_ml_contract`** defines X/y column lists for training.  
 # MAGIC **Repo:** `databricks/` on `sys.path` (see below).
