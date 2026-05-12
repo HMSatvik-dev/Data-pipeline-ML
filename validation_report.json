@@ -1,0 +1,102 @@
+{
+  "source_rows": 10000,
+  "synthetic_rows": 500000,
+  "method": "gaussian_copula",
+  "elapsed_seconds_fit_sample_post": 161.52,
+  "distribution_metrics_numeric": {
+    "Budget": {
+      "ks_statistic": 0.010560000000000014,
+      "ks_pvalue": 0.30848240591561904,
+      "wasserstein_1d": 188.77371219999995,
+      "jensen_shannon": 0.032624977164037464
+    },
+    "Clicks": {
+      "ks_statistic": 0.008819999999999995,
+      "ks_pvalue": 0.5328699725162067,
+      "wasserstein_1d": 17.47374,
+      "jensen_shannon": 0.06466730949971382
+    },
+    "Conversions": {
+      "ks_statistic": 0.04964000000000002,
+      "ks_pvalue": 2.767530010366777e-18,
+      "wasserstein_1d": 31.63197999999999,
+      "jensen_shannon": 0.054017770366686764
+    },
+    "Revenue_Generated": {
+      "ks_statistic": 0.01828000000000002,
+      "ks_pvalue": 0.007533544837754623,
+      "wasserstein_1d": 870.1161194994429,
+      "jensen_shannon": 0.06565049610100876
+    },
+    "ROI": {
+      "ks_statistic": 0.007580000000000031,
+      "ks_pvalue": 0.7215999488917229,
+      "wasserstein_1d": 0.006965399999999997,
+      "jensen_shannon": 0.02798708483318184
+    },
+    "Units_Sold": {
+      "ks_statistic": 0.023540000000000005,
+      "ks_pvalue": 0.0001918882920731138,
+      "wasserstein_1d": 1.9756400000000003,
+      "jensen_shannon": 0.040612166285144004
+    },
+    "Bundle_Price": {
+      "ks_statistic": 0.009299999999999975,
+      "ks_pvalue": 0.46414634328267457,
+      "wasserstein_1d": 1.285155,
+      "jensen_shannon": 0.03472654495871358
+    }
+  },
+  "correlation_matrix_comparison": {
+    "pearson_frobenius": 0.2495147423197311,
+    "spearman_frobenius": 0.24894324861250985
+  },
+  "success_positive_rate_source": 0.1272,
+  "success_positive_rate_synthetic": 0.13607,
+  "roi_tier_distribution_source": {
+    "Medium": 0.3406,
+    "Low": 0.3314,
+    "High": 0.328
+  },
+  "roi_tier_distribution_synthetic": {
+    "Medium": 0.340964,
+    "Low": 0.330818,
+    "High": 0.328218
+  },
+  "privacy_row_proximity": {
+    "sample_size": 20000,
+    "approx_exact_match_hits": 0,
+    "approx_match_rate": 0.0
+  },
+  "ml_utility": {
+    "classifier_train_on_original": {
+      "accuracy": 0.8712,
+      "f1": 0.024242424242424242,
+      "roc_auc": 0.7742319953421073
+    },
+    "classifier_train_on_synthetic_test_on_original_holdout": {
+      "accuracy": 0.8728,
+      "f1": 0.0,
+      "roc_auc": 0.7976093711268295
+    },
+    "regression_train_on_original": {
+      "r2": -0.009272338617658527,
+      "mae": 24915.825281674242
+    },
+    "regression_train_on_synthetic_test_on_original": {
+      "r2": -0.0006177246613163767,
+      "mae": 24843.54246677263
+    }
+  },
+  "thresholds_fixed_from_source": {
+    "roi_q33": 2.0,
+    "roi_q67": 3.53,
+    "revenue_q75": 74507.1575,
+    "units_median": 101.0
+  },
+  "output_writer": {
+    "parquet_file": "E:\\POC_DATAHUB_SATVIK\\synthetic_marketing_data_500k.parquet",
+    "csv_file": "E:\\POC_DATAHUB_SATVIK\\synthetic_marketing_data_500k.csv",
+    "spark_partitioned_write": "skipped: set HADOOP_HOME (with winutils.exe) for local Spark I/O on Windows, or read the pandas-written Parquet with Spark in a cluster/WSL environment."
+  }
+}

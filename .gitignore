@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Local / generated (keep data in Databricks; do not commit datasets)
+synthetic_marketing_data_500k.csv
+marketing_and_product_performance.csv
+*.parquet
+evaluation_reports/run_*/
+*_smoke_training_report.json
+training_report.json
+
+# Logs
+*.log

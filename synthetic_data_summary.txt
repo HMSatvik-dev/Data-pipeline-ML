@@ -1,0 +1,26 @@
+Synthetic Marketing Dataset — Summary
+======================================
+Method: Gaussian Copula (SDV) core joint model; IDs regenerated; flash/bundle pairs from source joint.
+Synthesizer mode env SYNTH_METHOD=gaussian_copula
+Rows: 500000
+Columns (schema match): ['Campaign_ID', 'Product_ID', 'Budget', 'Clicks', 'Conversions', 'Revenue_Generated', 'ROI', 'Customer_ID', 'Subscription_Tier', 'Subscription_Length', 'Flash_Sale_ID', 'Discount_Level', 'Units_Sold', 'Bundle_ID', 'Bundle_Price', 'Customer_Satisfaction_Post_Refund', 'Common_Keywords']
+
+Fixed labels (thresholds from source 10k):
+  ROI_Tier bins: (-inf, 2.000000], (2.000000, 3.530000], (3.530000, inf)
+  Success if Revenue > 74507.1575 AND Units_Sold > 101.0000
+
+Why not CTGAN-only on raw table: Campaign/Product/Customer/Flash/Bundle IDs are ~unique per row
+in the 10k sample; deep tabular models cannot learn stable category distributions for those columns.
+Copula models the continuous + low-cardinality joint; IDs are synthetically unique strings;
+Flash_Sale_ID / Bundle_ID preserve empirical co-occurrence via joint resampling.
+
+Outputs:
+  E:\POC_DATAHUB_SATVIK\synthetic_marketing_data_500k.parquet
+  E:\POC_DATAHUB_SATVIK\synthetic_marketing_data_500k.csv
+  E:\POC_DATAHUB_SATVIK\validation_report.json
+  E:\POC_DATAHUB_SATVIK\correlation_comparison.png
+  E:\POC_DATAHUB_SATVIK\distribution_comparison.png
+
+Spark partitioned parquet (if available): n/a
+
+Writer details: {'parquet_file': 'E:\\POC_DATAHUB_SATVIK\\synthetic_marketing_data_500k.parquet', 'csv_file': 'E:\\POC_DATAHUB_SATVIK\\synthetic_marketing_data_500k.csv', 'spark_partitioned_write': 'skipped: set HADOOP_HOME (with winutils.exe) for local Spark I/O on Windows, or read the pandas-written Parquet with Spark in a cluster/WSL environment.'}
